@@ -1,0 +1,46 @@
+.find-page-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.find-page-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.find-page-header button {
+    display: block;
+    width: 100%;
+    padding: 1vh;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.find-page-header button:hover {
+    background-color: dimgrey;
+}
+
+.find-page-body {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    height: 100%;
+}
+
+.find-page-filter {
+    width: 50%;
+    padding: 1rem;
+}
+
+.find-page-results {
+    width: 50%;
+    padding: 1rem;
+}
+
+.find-page-footer {
+    display: flex;
+    justify-content: right;
+    margin: 1rem;
+}

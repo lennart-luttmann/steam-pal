@@ -1,1 +1,41 @@
-<p>TO BE IMPLEMENTED: Find a game page.</p>
+<!doctype html>
+<html>
+    <head>
+        <link rel="stylesheet" href="../style/find-a-game.css">
+    </head>
+    <body>
+        <div class="find-page-container">
+            <div class="find-page-header">
+                <button id="header-btn-for-me">For Me</button>
+                <button id="header-btn-something-new">Something New</button>
+                <button id="header-btn-surprise-me">Surprise Me</button>
+            </div>
+            <div class="find-page-body">
+                <div class="find-page-filter">
+                    <h2>Search filter based on your interests</h2>
+                    <form>
+                        <input type="checkbox" id="tags-check" name="tags-check">
+                        <label for="tags-check">Tags</label><br>
+                        <input type="text" id="tags"><br>
+                        <input type="checkbox" id="time-complete-check" name="time-complete-check">
+                        <label for="time-complete-check">Time to complete (hours)</label><br>
+                        <input type="range" id="time-complete"><br>
+                        <input type="checkbox" id="time-100-check" name="time-100-check">
+                        <label for="time-100-check">Time to complete (100%)</label><br>
+                        <input type="range" id="time-complete"><br>
+                        <input type="checkbox" id="review-check" name="review-check">
+                        <label for="review-check">Reviews (all time)</label><br>
+                        <input type="range" id="review"><br>
+                    </form>
+                </div>
+                <div class="find-page-results">
+                    <h2 id="find-page-title">Something that fits your playstyle</h2>
+                </div>
+            </div>
+            <div class="find-page-footer">
+                <button>Search</button>
+            </div>
+        </div>
+    </body>
+    <script src="../scripts/find-a-game_header.js"></script>
+</html>

@@ -1,9 +1,31 @@
 <!doctype html>
 
 <html>
+    <head>
+        <title>Steam Pal</title>
+        <link rel="stylesheet" href="style/index.css" />
+    </head>
     <body>
-        <h1>Steam Pal</h1>
-        <page-include path="pages/welcome.html"></page-include>
+        <div id="top-bar">
+            <h1 onClick="moveToPage('pages/welcome.html')">Steam Pal</h1>
+        </div>
+        <div id="sidebar-flex-container">
+            <div id="sidebar">
+                <button onClick="moveToPage('pages/find-a-game.html')">
+                    Find a Game
+                </button>
+                <br />
+                <button onClick="moveToPage('pages/my-statistics.html')">
+                    My Statistics
+                </button>
+                <br />
+            </div>
+            <page-include
+                id="global-page-include"
+                path="pages/welcome.html"
+            ></page-include>
+        </div>
         <script src="scripts/include.js"></script>
+        <script src="scripts/index.js"></script>
     </body>
 </html>

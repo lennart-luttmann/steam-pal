@@ -1,3 +1,11 @@
+function updatePageInclude(element, path) {
+    const frame = document.createElement("iframe");
+    frame.src = path;
+    frame.style.border = "none";
+    frame.style.width = "100%";
+    element.replaceChildren(frame);
+}
+
 class PageInclude extends HTMLElement {
     connectedCallback() {
         const path = this.getAttribute("path");
@@ -6,11 +14,7 @@ class PageInclude extends HTMLElement {
             return;
         }
 
-        const frame = document.createElement("iframe");
-        frame.src = path;
-        frame.style.border = "none";
-        frame.style.width = "100%";
-        this.replaceChildren(frame);
+        updatePageInclude(this, path);
     }
 }
 

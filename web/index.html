@@ -7,25 +7,20 @@
     </head>
     <body>
         <div id="top-bar">
-            <h1 onClick="moveToPage('/pages/welcome.html')">Steam Pal</h1>
+            <h1 onClick="navigate('/')">Steam Pal</h1>
         </div>
         <div id="sidebar-flex-container">
             <div id="sidebar">
-                <button onClick="moveToPage('/pages/find-a-game.html')">
-                    Find a Game
-                </button>
-                <br />
-                <button onClick="moveToPage('/pages/my-statistics.html')">
-                    My Statistics
-                </button>
-                <br />
+                <button onClick="navigate('/find-a-game')">Find a Game</button> <br />
+                <button onClick="navigate('/my-statistics')">My Statistics</button> <br />
             </div>
-            <page-include
-                id="global-page-include"
-                path="/pages/welcome.html"
-            ></page-include>
+            <url-router>
+                <router-page-target path="/" page="/pages/welcome.html"></router-page-target>
+                <router-page-target path="/find-a-game" page="/pages/find-a-game.html"></router-page-target>
+                <router-page-target path="/my-statistics" page="/pages/my-statistics.html"></router-page-target>
+            </url-router>
         </div>
-        <script src="/scripts/include.js"></script>
-        <script src="/scripts/index.js"></script>
+        <script type="module" src="/scripts/router.js"></script>
+        <script type="module" src="/scripts/url.js"></script>
     </body>
 </html>

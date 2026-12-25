@@ -1,0 +1,6 @@
+
+build/
+.venv/
+__pycache__/
+server/__pycache__/
+steam_pal_server.egg-info/

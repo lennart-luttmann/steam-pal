@@ -11,8 +11,8 @@
         </div>
         <div id="sidebar-flex-container">
             <div id="sidebar">
-                <button onClick="navigate('/find-a-game')">Find a Game</button> <br />
-                <button onClick="navigate('/my-statistics')">My Statistics</button> <br />
+                <button data-path="/find-a-game" onClick="navigate('/find-a-game')">Find a Game</button> <br />
+                <button data-path="/my-statistics" onClick="navigate('/my-statistics')">My Statistics</button> <br />
             </div>
             <url-router>
                 <router-page-target path="/" page="/pages/welcome.html"></router-page-target>
@@ -20,7 +20,7 @@
                 <router-page-target path="/my-statistics" page="/pages/my-statistics.html"></router-page-target>
             </url-router>
         </div>
-        <script type="module" src="/scripts/router.js"></script>
-        <script type="module" src="/scripts/url.js"></script>
+        <script type="module" src="/scripts/modules/URLRouter.js"></script>
+        <script type="module" src="/scripts/util/url.js"></script>
     </body>
 </html>

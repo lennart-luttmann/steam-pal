@@ -1,13 +1,24 @@
+@import url("root.css");
+
+* {
+    color: var(--gray12);
+}
+
 body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-width: 100vw;
     margin: 0;
+    padding: 0;
+    background-color: var(--gray2);
 }
 
 #top-bar {
+    background-color: var(--blue1);
+    padding: 0 16px 0 16px;
     border-bottom-style: solid;
-    border-bottom-color: gray;
+    border-bottom-color: var(--gray6);
     border-bottom-width: 1px;
 }
 
@@ -18,24 +29,33 @@ body {
 #sidebar-flex-container {
     display: flex;
     flex-direction: row;
-    gap: 16px;
-    padding: 16px;
     flex: 1;
     min-height: 0;
 }
 
 #sidebar {
     border-right-style: solid;
-    border-color: gray;
+    border-color: var(--gray6);
     border-width: 1px;
-    padding: 8px;
+    background-color: var(--gray1);
     display: flex;
     flex-direction: column;
-    gap: 8px;
 }
 
 #sidebar button {
     background-color: transparent;
+    border: none;
+    shadow: none;
+    padding: 16px 32px;
+}
+
+#sidebar button:hover {
+    background-color: var(--blue3);
+}
+
+#sidebar-button-selected {
+    margin-right: -1px;
+    background-color: var(--gray2);
 }
 
 #global-page-include {

@@ -1,7 +1,9 @@
 @import url("root.css");
 
 * {
-    color: var(--gray12);
+    color: var(--text1);
+    font-size: 16px;
+    font-family: system-ui, Helvetic;
 }
 
 body {
@@ -11,19 +13,23 @@ body {
     min-width: 100vw;
     margin: 0;
     padding: 0;
-    background-color: var(--gray2);
+    background-color: var(--background1);
 }
 
 #top-bar {
-    background-color: var(--blue1);
     padding: 0 16px 0 16px;
-    border-bottom-style: solid;
-    border-bottom-color: var(--gray6);
-    border-bottom-width: 1px;
+    display: flex;
+    flex-direction: row;
 }
 
 #top-bar h1 {
+    font-size: 28px;
+    font-weight: 800;
     cursor: pointer;
+}
+
+#top-bar h1:hover {
+    color: var(--accent3);
 }
 
 #sidebar-flex-container {
@@ -31,39 +37,65 @@ body {
     flex-direction: row;
     flex: 1;
     min-height: 0;
+    margin: 0 8px;
 }
 
 #sidebar {
-    border-right-style: solid;
-    border-color: var(--gray6);
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+}
+
+#sidebar .sidebar-button-selected {
+    margin-right: -1px;
+    background-color: var(--background2);
+    border-color: var(--border1);
     border-width: 1px;
-    background-color: var(--gray1);
+    border-style: solid;
+    border-right-style: none;
+    z-index: 999;
+}
+
+#sidebar url-router-selector {
     display: flex;
     flex-direction: column;
 }
 
-#sidebar button {
+#sidebar router-selector-button {
+    display: block;
+}
+
+#sidebar router-selector-button {
     background-color: transparent;
     border: none;
     shadow: none;
     padding: 16px 32px;
+    cursor: pointer;
+    user-select: none;
 }
 
-#sidebar button:hover {
-    background-color: var(--blue3);
+#sidebar router-selector-button.sidebar-button-selected:hover {
+    margin-right: 0;
+    border-color: var(--highlight1);
 }
 
-#sidebar-button-selected {
-    margin-right: -1px;
-    background-color: var(--gray2);
+#sidebar router-selector-button:hover {
+    background-color: var(--highlight1);
+    color: var(--accent3);
 }
 
-#global-page-include {
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
+#page-display {
+    width: 80%;
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--border1);
+    background-color: var(--background2);
 }
 
-#global-page-include {
-    overflow: auto;
+url-router {
+    display: block !important;
+}
+
+router-page-target {
+    display: block !important;
 }

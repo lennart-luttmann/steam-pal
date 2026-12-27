@@ -8,18 +8,31 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-around;
+    gap: 16px;
+    margin: 0 10%;
+    padding: 8px 10%;
+    border-width: 1px;
+    border-color: var(--border1);
+    border-bottom-style: solid;
 }
 
-.find-page-header button {
+.find-page-header router-selector-button {
     display: block;
     width: 100%;
-    padding: 1vh;
     cursor: pointer;
-    background-color: transparent;
+    text-align: center;
+    border-radius: 9999px;
+    padding: 6px;
 }
 
-.find-page-header button:hover {
-    background-color: dimgrey;
+.find-page-header router-selector-button:hover {
+    background-color: var(--highlight1);
+    color: var(--accent3);
+}
+
+.subroute-header-selected {
+    background-color: var(--highlight3);
+    color: var(--text-dark1);
 }
 
 .find-page-body {

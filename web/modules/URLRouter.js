@@ -1,19 +1,40 @@
-export class RouterPageTarget extends HTMLElement {}
+import { pathMatches } from "../util/url.js";
 
-export class RouterHTMLTarget extends HTMLElement {}
+export class RouterPageTarget extends HTMLElement {
+    path;
+    page;
 
-export function pathMatches(pathname, path) {
-    path = path.replace(/\/+$/, "");
-    return pathname === path || pathname.startsWith(`${path}/`);
+    connectedCallback() {
+        if (!(this.parentElement instanceof UrlRouter)) {
+            console.warn(`Router page target "${this.outerHTML}" is not a direct child of a url-router.`);
+        }
+
+        if (!this.getAttribute("path")) {
+            console.warn(`Router page target "${this.outerHTML}" has no path attribute.`);
+        }
+
+        if (!this.getAttribute("page")) {
+            console.warn(`Router page target "${this.outerHTML}" has no page attribute.`);
+        }
+    }
 }
 
-export class UrlRouter extends HTMLElement {
-    targetUrls;
+export class RouterHTMLTarget extends HTMLElement {
+    path
 
-    constructor() {
-        super();
-        this.targetUrls = new Set();
+    connectedCallback() {
+        if (!(this.parentElement instanceof UrlRouter)) {
+            console.warn(`Router HTML target "${this.outerHTML}" is not a direct child of a url-router.`);
+        }
+
+        if (!this.getAttribute("path")) {
+            console.warn(`Router HTML target "${this.outerHTML}" has no path attribute.`);
+        }
     }
+}
+
+
+export class UrlRouter extends HTMLElement {
 
     /*
      * @param {string} path
@@ -37,7 +58,6 @@ export class UrlRouter extends HTMLElement {
 
     update() {
         const windowUrl = new URL(window.location.href);
-        const url = windowUrl.href;
 
         let longestPathMatch = -1;
         let applyTarget = null;
@@ -45,17 +65,7 @@ export class UrlRouter extends HTMLElement {
         for (const pageTarget of this.querySelectorAll(":scope > router-page-target")) {
             const path = pageTarget.getAttribute("path");
             const page = pageTarget.getAttribute("page");
-
-            if (!path) {
-                console.warn(`Router page target at url "${url}" provides no "path" attribute and is ignored.`);
-                continue;
-            }
-
-            if (!page) {
-                console.warn(`Router page target at url "${url}" provides no "page" attribute and is ignored.`);
-                continue;
-            }
-
+            if (!path || !page) continue;
             if (pathMatches(windowUrl.pathname, path) && path.length > longestPathMatch) {
                 longestPathMatch = path.length;
                 applyTarget = () => this.loadPage(page)
@@ -65,12 +75,7 @@ export class UrlRouter extends HTMLElement {
         for (const htmlTarget of this.querySelectorAll(":scope > router-html-target")) {
             const path = htmlTarget.getAttribute("path");
             const htmlPropagate = htmlTarget.innerHTML;
-
-            if (!path) {
-                console.warn(`Router HTML target at url "${url}" provides no "path" attribute and cannot be routed to.`);
-                continue;
-            }
-
+            if (!path) continue;
             if (pathMatches(windowUrl.pathname, path) && path.length > longestPathMatch) {
                 longestPathMatch = path.length;
                 applyTarget = () => this.innerHTML = htmlPropagate;
@@ -85,6 +90,6 @@ export class UrlRouter extends HTMLElement {
     }
 }
 
+customElements.define("url-router", UrlRouter);
 customElements.define("router-page-target", RouterPageTarget);
 customElements.define("router-html-target", RouterHTMLTarget);
-customElements.define("url-router", UrlRouter);

@@ -11,16 +11,21 @@
         </div>
         <div id="sidebar-flex-container">
             <div id="sidebar">
-                <button data-path="/find-a-game" onClick="navigate('/find-a-game')">Find a Game</button> <br />
-                <button data-path="/my-statistics" onClick="navigate('/my-statistics')">My Statistics</button> <br />
+                <url-router-selector>
+                    <router-selector-button path="/find-a-game" navpath="/find-a-game/for-me" activeclass="sidebar-button-selected">Find a Game</router-selector-button> <br/>
+                    <router-selector-button path="/my-statistics" activeclass="sidebar-button-selected">My Statistics</router-selector-button> <br/>
+                </url-router-selector>
             </div>
-            <url-router>
-                <router-page-target path="/" page="/pages/welcome.html"></router-page-target>
-                <router-page-target path="/find-a-game" page="/pages/find-a-game.html"></router-page-target>
-                <router-page-target path="/my-statistics" page="/pages/my-statistics.html"></router-page-target>
-            </url-router>
+            <div id="page-display">
+                <url-router>
+                    <router-page-target path="/" page="/pages/welcome.html"></router-page-target>
+                    <router-page-target path="/find-a-game" page="/pages/find-a-game.html"></router-page-target>
+                    <router-page-target path="/my-statistics" page="/pages/my-statistics.html"></router-page-target>
+                </url-router>
+            </div>
         </div>
-        <script type="module" src="/scripts/modules/URLRouter.js"></script>
-        <script type="module" src="/scripts/util/url.js"></script>
+        <script type="module" src="/modules/URLRouter.js"></script>
+        <script type="module" src="/modules/URLRouterSelector.js"></script>
+        <script type="module" src="/util/url.js"></script>
     </body>
 </html>
